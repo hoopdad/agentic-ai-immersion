@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Original Build and Operate Foundry Agents workshop: four cumulative 60-minute labs and two optional stretch labs.">
+<meta name="source-revision" content="bdc877cc5283e04b2564955007d08cc6972e571d">
+<title>Build and Operate Foundry Agents</title>
+<style>
+:root{--navy:#17365d;--blue:#0078d4;--ink:#243747;--muted:#526577;--line:#d5e0e8;--panel:#f3f6f9;--pale:#eaf4fc}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#d9e1e8;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:10pt;line-height:1.36;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:Letter;margin:0}
+.page{position:relative;width:8.5in;height:11in;margin:0 auto .15in;background:white;break-after:page}
+.page:last-child{break-after:auto}
+.hero{height:1.99in;padding:.29in .53in;color:white;background:linear-gradient(115deg,#123457,#173e67 65%,#08657c)}
+.eyebrow{font-size:8pt;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#9de0ff}
+h1{font-size:28pt;line-height:1.09;letter-spacing:-.5px;margin:.12in 0 .13in}
+.hero p{margin:0;color:#e2effb;max-width:6.7in;font-size:11pt}
+.meta{display:grid;grid-template-columns:1fr 1.3fr 1fr;margin:0 .5in;background:var(--panel);min-height:.72in}
+.meta>div{padding:.13in .15in;border-right:1px solid var(--line)}
+.meta>div:last-child{border:0}
+.label{display:block;font-size:7.6pt;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:.035in}
+.meta strong{font-size:10pt;color:var(--navy)}
+.meta small{font-size:8.4pt}
+.body{padding:.2in .53in .4in}
+.section-title{margin:0 0 .09in;color:#0067b8;text-transform:uppercase;letter-spacing:1px;font-size:8.4pt;font-weight:800}
+p{margin:0 0 .12in}
+.objectives{display:grid;grid-template-columns:1fr 1fr;gap:.11in .18in;margin:.1in 0 .19in}
+.objective{display:grid;grid-template-columns:.29in 1fr;gap:.08in}
+.badge{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background:var(--pale);color:var(--blue);font-size:10pt;font-weight:800;height:.28in;width:.28in}
+.objective strong{display:block;margin-bottom:.03in;font-size:10pt;color:var(--navy)}
+.objective span.text{font-size:9.3pt}
+.callout{padding:.15in .17in;margin:0 0 .19in;background:var(--pale);border-left:7px solid var(--blue)}
+.callout strong{display:block;color:var(--navy);font-size:11pt;margin-bottom:.035in}
+.callout p{font-size:9.4pt;margin:0}
+.agenda{border-collapse:collapse;width:100%;border-top:2px solid var(--navy);font-size:9.2pt}
+.agenda th{background:#e7edf2;text-align:left;padding:.08in;color:var(--navy);font-size:8pt}
+.agenda td{padding:.065in .08in;border-bottom:1px solid var(--line);vertical-align:top}
+.agenda td:first-child{width:1.12in;font-weight:700;color:var(--navy)}
+.agenda td:nth-child(2){width:1.83in}
+.note{font-size:8.1pt;color:var(--muted);margin:.09in 0 0}
+.page-header{padding:.29in .53in .15in;border-top:8px solid var(--blue)}
+.page-header .eyebrow{color:#0067b8}
+.page-header h2{font-size:21pt;margin:.075in 0 .07in;line-height:1.14;color:var(--navy)}
+.page-header p{font-size:9.4pt;margin:0;color:var(--muted)}
+.page2 .body{padding-top:.06in}
+.columns{display:grid;grid-template-columns:1.03fr 1fr;gap:.24in}
+.card{padding:.11in .13in;margin-bottom:.1in;background:var(--panel);border-top:3px solid #8ebfdf}
+.card h3{font-size:10.3pt;margin:0 0 .055in;color:var(--navy)}
+.card p{font-size:9pt;line-height:1.31;margin:0}
+.card p+p{margin-top:.07in}
+.safety{padding:.12in;background:#fff8dd;border-left:5px solid #e8b52d;margin-top:.1in;font-size:9pt;line-height:1.31}
+.safety strong{display:block;color:#614c12;margin-bottom:.04in}
+.lab-row{display:grid;grid-template-columns:.36in 1fr;gap:.09in;padding:.1in 0;border-bottom:1px solid var(--line)}
+.lab-row .badge{background:var(--navy);color:white;height:.33in;width:.33in;font-size:10pt}
+.lab-row h3{font-size:10.2pt;color:var(--navy);margin:0 0 .03in}
+.lab-row p{font-size:9pt;margin:0}
+.stretch{background:var(--pale);padding:.1in;margin-top:.08in}
+.method{margin-top:.13in;padding:.12in;border:1px solid var(--line);font-size:9pt}
+.method h3{margin:0 0 .06in;font-size:10.3pt;color:var(--navy)}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:.17in;margin-top:.15in;break-inside:avoid}
+.scope>div{padding:.12in;background:var(--panel)}
+.scope h3{font-size:9.7pt;color:var(--navy);margin:0 0 .045in}
+.scope p{font-size:8.8pt;margin:0}
+.footer{position:absolute;left:.53in;right:.53in;bottom:.21in;display:flex;justify-content:space-between;gap:.1in;padding-top:.07in;border-top:1px solid var(--line);color:var(--muted);font-size:6.8pt}
+@media print{html,body{background:white}.page{margin:0}}
+</style>
+</head>
+<body>
+<section class="page">
+  <header class="hero">
+    <div class="eyebrow">Microsoft Foundry &bull; Hands-on engineering workshop</div>
+    <h1>Build and Operate<br>Foundry Agents</h1>
+    <p>Original cumulative workshop<br>Build a concierge. Add knowledge and specialists. Operate with evidence.</p>
+  </header>
+  <div class="meta">
+    <div><span class="label">Duration</span><strong>4 hours of core labs</strong><br><small>Four 60-minute breakouts</small></div>
+    <div><span class="label">Delivery</span><strong>Guided, hands-on labs</strong><br><small>Python 3.14 dev container</small></div>
+    <div><span class="label">Technical depth</span><strong>Python engineering</strong><br><small>Foundations to operations</small></div>
+  </div>
+  <main class="body">
+    <h2 class="section-title">Workshop description</h2>
+    <p>Build the Healthcare Marketplace Concierge with Microsoft Foundry hosted agents
+    and Microsoft Agent Framework. Four cumulative, synthetic-data labs connect
+    typed tools, knowledge, session continuity and specialist handoff to
+    tracing, evaluation and release controls.</p>
+    <h2 class="section-title">Objectives and expected outcomes</h2>
+    <div class="objectives">
+      <div class="objective"><span class="badge">1</span><div><strong>Build and host a tool-using agent</strong><span class="text">Test typed tools and policy boundaries locally; deploy and invoke a versioned Responses endpoint.</span></div></div>
+      <div class="objective"><span class="badge">2</span><div><strong>Ground answers and retain history</strong><span class="text">Connect Foundry IQ over MCP; demonstrate restart continuity and explain shared-history requirements.</span></div></div>
+      <div class="objective"><span class="badge">3</span><div><strong>Coordinate specialists with a human</strong><span class="text">Fan out, merge and compliance-check drafts; deliver a structured packet awaiting advisor action.</span></div></div>
+      <div class="objective"><span class="badge">4</span><div><strong>Operate from measured evidence</strong><span class="text">Inspect traces, evaluate 18 golden questions and apply deterministic safety checks before release.</span></div></div>
+    </div>
+    <aside class="callout">
+      <strong>Hosted agents are the core. Prompt agents are a stretch comparison.</strong>
+      <p>Notebook = learner cockpit; deployed Python = product. Deployment and
+      model calls are explicit, chargeable actions. A proctor may deploy for
+      participants without deployment rights. Installing the cloud pipeline
+      is optional, never automatic.</p>
+    </aside>
+    <h2 class="section-title">Timed agenda &amp; cumulative milestones</h2>
+    <table class="agenda">
+      <thead><tr><th>Lab time</th><th>Module</th><th>Participant milestone</th></tr></thead>
+      <tbody>
+        <tr><td>Before labs</td><td>Readiness and preflight</td><td>Prepared project, models, Search, telemetry, effective roles and approved network access.</td></tr>
+        <tr><td>60 minutes</td><td>1 &middot; Hosted agent basics</td><td>Typed-tool concierge, local safety tests, deployment and recorded hosted version.</td></tr>
+        <tr><td>60 minutes</td><td>2 &middot; Knowledge and sessions</td><td>Cited Foundry IQ answers and demonstrated kill/restart conversation continuity.</td></tr>
+        <tr><td>60 minutes</td><td>3 &middot; Multi-agent handoff</td><td>Specialist workflow, compliance reflection and a human-reviewed JSON packet.</td></tr>
+        <tr><td>60 minutes</td><td>4 &middot; Operate hosted agents</td><td>Trace, evaluation report, safety gate and version/pipeline inspection.</td></tr>
+        <tr><td>Optional &middot; TBC</td><td>S5 and S6 &middot; Extensions</td><td>Prompt/workflow comparison; Invocations, Skills and optional preview Toolbox.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Each breakout: teach 10, demo 10, exercise 35, checkpoint 5 minutes.
+    Core time totals 240 minutes; setup, breaks and stretch time are additional.
+    Rehearse cloud readiness; no total event-day duration is specified.</p>
+  </main>
+  <footer class="footer"><span>Build and Operate Foundry Agents &bull; Original workshop</span><span>Page 1 of 2</span></footer>
+</section>
+<section class="page page2">
+  <header class="page-header">
+    <div class="eyebrow">Readiness &bull; Cumulative learning path</div>
+    <h2>Build, extend, collaborate and operate</h2>
+    <p>One use case, shared synthetic fixtures and accepted artifacts carried into the next lab.</p>
+  </header>
+  <main class="body">
+    <div class="columns">
+      <div>
+        <h2 class="section-title">Participants &amp; readiness</h2>
+        <div class="card"><h3>Who should participate</h3><p>Healthcare marketplace software engineers familiar with Python, VS Code, Git, notebooks, JSON and HTTP.</p></div>
+        <div class="card"><h3>Required workstation and tools</h3><p>VS Code with Dev Containers/Jupyter; Docker Desktop (Linux containers). Repository <strong>Python 3.14</strong> dev container, root lock, Bash, Azure CLI and azd with <strong>azure.ai.agents</strong>.</p><p><strong>Alternative:</strong> GitHub Codespaces where policy/network allow. PowerShell is for administrator permission setup only.</p></div>
+        <div class="card"><h3>Required Azure resources</h3><p>Approved Foundry project with hosted support, chat model (such as <strong>gpt-5.4-mini</strong>), <strong>text-embedding-3-large</strong> (3072 dimensions), sufficient quota and network access.</p><p>Search with Foundry IQ/semantic ranking, managed-identity knowledge access and connected Application Insights. <strong>Optional:</strong> existing Azure Blob account/container for shared history. Redis is not required by core state labs.</p></div>
+        <div class="card"><h3>Required access and delivery readiness</h3><p>Entra, not API keys. Confirm project/model and connection-write access, Search Service Contributor and Search Index Data Contributor. Hosted identity: Search retrieval and <strong>Azure AI User</strong> model access.</p><p>Deploy: <strong>Foundry Project Manager</strong>. Invoke: <strong>Foundry Agent Consumer or Foundry User</strong>. Telemetry: Reader to inspect; <strong>Monitoring Metrics Publisher</strong> for local/hosted ingestion. Owner alone is insufficient. Rehearse effective RBAC and network access.</p></div>
+        <aside class="safety"><strong>Safety and governance boundaries</strong>Synthetic data only. No plan ranking, recommendations, enrollment or medical advice. Minimize data; ground and cite facts. A licensed advisor owns judgment. Do not commit credentials/evidence or bypass networking. Review attendee-owned cleanup.</aside>
+      </div>
+      <div>
+        <h2 class="section-title">Core labs and optional extensions</h2>
+        <div class="lab-row"><span class="badge">1</span><div><h3>Hosted agent basics</h3><p>Typed tools, compliance instructions and local Responses tests; deploy with azd, invoke and pass the accepted version onward.</p></div></div>
+        <div class="lab-row"><span class="badge">2</span><div><h3>Knowledge and session storage</h3><p>Foundry IQ over MCP and restart memory. Shared Azure Blob history is needed for deployed replica/version continuity; files prove local continuity only.</p></div></div>
+        <div class="lab-row"><span class="badge">3</span><div><h3>Multi-agent triage and advisor handoff</h3><p>Parallel specialists, merge and bounded revision. Approve, revise or decline a strict packet on a later HTTP turn; file-backed recovery is local only.</p></div></div>
+        <div class="lab-row"><span class="badge">4</span><div><h3>Operate hosted agents</h3><p>Trace and evaluate 18 golden questions: groundedness, relevance and policy checks. Inspect versions, promotion/rollback and opt-in OIDC delivery.</p></div></div>
+        <div class="lab-row stretch"><span class="badge">S5</span><div><h3>Prompt and workflow agents</h3><p>Optional platform-managed comparison, preview YAML workflow and hosted-tool delegation.</p></div></div>
+        <div class="lab-row stretch"><span class="badge">S6</span><div><h3>Invocations, Skills and Toolbox</h3><p>Optional structured claim reviews and governed Skills. Preview Toolbox is optional; keep participant data out of web search.</p></div></div>
+        <div class="method"><h3>Delivery methodology</h3>Teach &rarr; demonstrate &rarr; edit &rarr; verify &rarr; checkpoint. Run cells in order and carry accepted artifacts forward. Adjacent Python drivers remain an alternative in this original edition. Local/offline PASS does not prove Azure acceptance; inspect fresh traces and the actual backend.</div>
+      </div>
+    </div>
+    <div class="scope">
+      <div><h3>Included</h3><p>Four core walkthroughs, two stretch labs, hosted scaffolds, synthetic fixtures, guardrails, 18-question evaluation set and optional release template.</p></div>
+      <div><h3>Out of scope</h3><p>Production data/authorization, advice, compliance certification and cost-per-success claims. Shared provisioning/RBAC is administrator-owned; cloud CI/CD is optional.</p></div>
+    </div>
+  </main>
+  <footer class="footer"><span>Updated 13 Oct 2026 &bull; Original &bull; Source bdc877c (README, SETUP, lab guides) &bull; AI-3026 alignment</span><span>Page 2 of 2</span></footer>
+</section>
+</body>
+</html>

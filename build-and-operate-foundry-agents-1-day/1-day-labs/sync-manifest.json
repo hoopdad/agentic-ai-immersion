@@ -1,0 +1,48 @@
+{
+  "inputs": {
+    "3-day-labs/lab01/lab01_identity_project.py": "6540f761d9d038b4844a88815782b8a8042c2931f46dd2a7ee1c2488ddc99e95",
+    "3-day-labs/lab03/lab03_tools_local.py": "0862d1f5141e13f145e3feb80962bf82a6a5a3e4bc87da2e23864d2f1e5b4697",
+    "3-day-labs/lab04/lab04_deploy_invoke.py": "17e62d1eaef675401c14df69e5eabd7905fe9c31f89b53c87f24471c329efc77",
+    "3-day-labs/lab07/lab07_specialist_orchestration.py": "342115a8f3b6e721ee9bee365437f6cf9bfa2297321aa706ed45ac306bf0091d",
+    "tools/one_day_setup_finish.py": "2a94d25651a037095f340958200181465ca0fd8371c3ca920b76fa8b016d3115",
+    "tools/one_day_team_finish.py": "20439fcc3bb9fad91565a87ffb27a636c9ff8758895045bd620a8b37f7ba6dbe"
+  },
+  "outputs": {
+    "README.md": "2662823b5267f997aa004cef66ac113b983cb0ac803daf7cc90a7e29d60d55fc",
+    "artifacts/README.md": "cdadcae316576c519f7d2f673bb73541ba47d56a6e2a3dabe3b1172cb5b5cfa8",
+    "deployment.py": "1c373d0cb13d01bc5d9347494496a49e7378eb5d89f582deaa5844f850f9acfa",
+    "lab01/README.md": "ede33cac536d12152d7faaabbaef0ae96564fbf97ce95d06a8aa9a71c90c8143",
+    "lab01/lab01_identity_project.py": "9065a0f9a2f15918d4e3285b7b058bf6f11aa772afbbcafa6a415514821f312f",
+    "lab01/lab01_walkthrough.ipynb": "d4abc52bc0898b634bdbde0e84397f2e4fe1c4f77c698b2c331cf003b0d35a31",
+    "lab04/README.md": "ecbe66776f9d4728217915f9b5884049b43b9cec742dac8ef32165a604f66d38",
+    "lab04/lab04_deploy_invoke.py": "b3ad831c7a757dad561c8d439244fce4c445828f1e570324933502a698fc8934",
+    "lab04/lab04_walkthrough.ipynb": "a869f6b6ae01d454531446f414a9055b252b46a8afb39f450764db1f82a9a58c",
+    "lab07/README.md": "4a618fdbe246fb81c9186a8d0cd957d40b7513f4a4efc37074dacfe8f8f53ca1",
+    "lab07/lab07_specialist_orchestration.py": "314f63b855fc50d92ad385d2c017bca578fca20276564a2c5c349cc8d1373675",
+    "lab07/lab07_walkthrough.ipynb": "d1d5990cb57f12cd2446f30e7e15d1c719c984ec918be1e904b40bc730aa0c01",
+    "lab_helpers.py": "47b7f17d2b15ee1177f9d22932a81555461a339bff09b855f5ded1ab3e4b8ca9",
+    "one_day_parts.py": "7be1caed540285abf959afedce329e7aaa47a850411f010707b0014a54987641",
+    "products/hosted-agent-basics/hosted/.agentignore": "a7fe9f2fc09ea899587ca882fca13227bf9c0fcda26ba10ae36fc79b4cb229c8",
+    "products/hosted-agent-basics/hosted/.gitignore": "a4a00ecf625036c6a62ac97553fb060bbbf2c835ca017d6c82609e864d7cca85",
+    "products/hosted-agent-basics/hosted/main.py": "11104a79f4547a8aa3846169d797e6767411a23340324ededd64ba3f4d2a50a3",
+    "products/hosted-agent-basics/hosted/prepare.py": "e8b9795e143e90066fe1ae1bb8534a6566f5ed914df6010486fbed6267f94ba4",
+    "products/hosted-agent-basics/hosted/requirements.txt": "51c1ebee9f3bd8584df0f3f4896c3968fc4b16cd2731aa045a7472c58879f1ee",
+    "products/hosted-agent-basics/hosted/test_local.py": "23ac4bca4f816ca45f5cf44861d13587c442c863de2b718069a7a0855d9a7025",
+    "products/hosted-agent-basics/lab2_hosted_basics.py": "45106f0cfe81621c149c728f4ea18e7faddb3b19cdefa36152df5303122c5028",
+    "products/hosted-multi-agent-handoff/hosted/.agentignore": "08c3f7509e0415a2a6f0c420c3341038b4e6bef39021fe63eb2f74a8c023d824",
+    "products/hosted-multi-agent-handoff/hosted/.gitignore": "a4a00ecf625036c6a62ac97553fb060bbbf2c835ca017d6c82609e864d7cca85",
+    "products/hosted-multi-agent-handoff/hosted/main.py": "e422204fc2f43a56c0fa2700515f4f553f9b3a71651f4c8324268635eb850639",
+    "products/hosted-multi-agent-handoff/hosted/marketplace_specialists.py": "b5b9d60b2140bb8151852eb3f0c4b2afe378af54ff566759e3acbc9ab87ae4d1",
+    "products/hosted-multi-agent-handoff/hosted/marketplace_workflow.py": "16ff0d3c3f54cbb7559f7b9cf9addbef517df126f6c362e72497c401e0a874de",
+    "products/hosted-multi-agent-handoff/hosted/prepare.py": "b4b8b65d93d4102aed375416328abf71aeeb6070bbd47ba961f905a35fb82c5b",
+    "products/hosted-multi-agent-handoff/hosted/requirements.txt": "c90d24d2acd2e38a4f90795526799284783ad1b7ae37abf2ab00bb297996b06d",
+    "products/hosted-multi-agent-handoff/hosted/test_local.py": "ff7d620f430a99ca5ab44efe8a8602afc842fd13bc6914200f6016496b116576",
+    "products/hosted-multi-agent-handoff/lab4_hosted_multi_agent.py": "2b373044a3c01a06306db64cf1628816bcec3fcb78db01123c2b40873219bbf7"
+  },
+  "schema_version": 1,
+  "selected_labs": [
+    1,
+    4,
+    7
+  ]
+}

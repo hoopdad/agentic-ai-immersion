@@ -88,9 +88,11 @@ This workshop features **57 real-world FSI use cases** across all notebooks, dem
 | **Foundry IQ** | Agentic retrieval with knowledge bases | 2 |
 
 
-## End-to-end use-case workshop
+## End-to-end use-case workshops
 
-[Build and Operate Foundry Agents](build-and-operate-foundry-agents/README.md) follows one
-Healthcare Marketplace Concierge scenario through hosted-agent basics, knowledge and durable
-sessions, multi-agent handoff, evaluations and operations. Four core labs and two stretch labs
-form one cumulative learning track rather than additional independent capability notebooks.
+The **Build and Operate Foundry Agents** cumulative tracks follow one Healthcare Marketplace
+Concierge scenario rather than independent capability notebooks, offered in three formats:
+
+- [Half-day track](build-and-operate-foundry-agents-half-day/README.md) (`build-and-operate-foundry-agents-half-day/`) — original 4 × 60-min core labs (hosted-agent basics, knowledge and sessions, multi-agent handoff with human approval, evaluations and operations) plus 2 stretch labs.
+- [1-day hosted route](build-and-operate-foundry-agents-1-day/README.md) (`build-and-operate-foundry-agents-1-day/`) — streamlined ~6.5-hour hosted route (Labs 1 -> 4 -> 7: setup and chat verification, local acceptance + deploy/invoke, and a multi-agent team capstone) synced from the 3-day curriculum.
+- [3-day hosted-first curriculum](build-and-operate-foundry-agents-3-day/README.md) (`build-and-operate-foundry-agents-3-day/`) — full 14-lab notebook sequence (core Labs 1–10 from project/models through knowledge, sessions, multi-agent approval, tracing, evaluation, and release, plus optional extensions Labs 11–14).

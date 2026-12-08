@@ -305,15 +305,43 @@ run_one_nb.py
 .squad-workstream
 
 # Cumulative workshop runtime state and regenerated hosted packages.
-build-and-operate-foundry-agents/labs/artifacts/*
-!build-and-operate-foundry-agents/labs/artifacts/README.md
-build-and-operate-foundry-agents/labs/**/hosted*/common/
-build-and-operate-foundry-agents/labs/**/hosted*/data/
-build-and-operate-foundry-agents/labs/**/hosted*/skills/
-build-and-operate-foundry-agents/labs/**/hosted*/.vendored
-build-and-operate-foundry-agents/labs/**/hosted*/.vendored.json
-build-and-operate-foundry-agents/labs/**/hosted*/azure.yaml
-build-and-operate-foundry-agents/labs/**/hosted*/agent.yaml
-build-and-operate-foundry-agents/labs/**/hosted*/agent.manifest.yaml
-build-and-operate-foundry-agents/**/.env*
-!build-and-operate-foundry-agents/**/.env*.example
+# Half-day (original 4 core + 2 stretch labs)
+build-and-operate-foundry-agents-half-day/labs/artifacts/*
+!build-and-operate-foundry-agents-half-day/labs/artifacts/README.md
+build-and-operate-foundry-agents-half-day/labs/**/hosted*/common/
+build-and-operate-foundry-agents-half-day/labs/**/hosted*/data/
+build-and-operate-foundry-agents-half-day/labs/**/hosted*/skills/
+build-and-operate-foundry-agents-half-day/labs/**/hosted*/.vendored
+build-and-operate-foundry-agents-half-day/labs/**/hosted*/.vendored.json
+build-and-operate-foundry-agents-half-day/labs/**/hosted*/azure.yaml
+build-and-operate-foundry-agents-half-day/labs/**/hosted*/agent.yaml
+build-and-operate-foundry-agents-half-day/labs/**/hosted*/agent.manifest.yaml
+build-and-operate-foundry-agents-half-day/**/.env*
+!build-and-operate-foundry-agents-half-day/**/.env*.example
+
+# One-day hosted route (Labs 1 -> 4 -> 7)
+build-and-operate-foundry-agents-1-day/1-day-labs/artifacts/*
+!build-and-operate-foundry-agents-1-day/1-day-labs/artifacts/README.md
+build-and-operate-foundry-agents-1-day/1-day-labs/products/*/hosted*/common/
+build-and-operate-foundry-agents-1-day/1-day-labs/products/*/hosted*/data/
+build-and-operate-foundry-agents-1-day/1-day-labs/products/*/hosted*/.vendored
+build-and-operate-foundry-agents-1-day/1-day-labs/products/*/hosted*/.vendored.json
+build-and-operate-foundry-agents-1-day/1-day-labs/products/*/hosted*/azure.yaml
+build-and-operate-foundry-agents-1-day/1-day-labs/products/*/hosted*/agent.yaml
+build-and-operate-foundry-agents-1-day/1-day-labs/products/*/hosted*/agent.manifest.yaml
+build-and-operate-foundry-agents-1-day/**/.env*
+!build-and-operate-foundry-agents-1-day/**/.env*.example
+
+# Three-day hosted-first curriculum (Labs 1-14)
+build-and-operate-foundry-agents-3-day/3-day-labs/artifacts/*
+!build-and-operate-foundry-agents-3-day/3-day-labs/artifacts/README.md
+build-and-operate-foundry-agents-3-day/shared/**/hosted*/common/
+build-and-operate-foundry-agents-3-day/shared/**/hosted*/data/
+build-and-operate-foundry-agents-3-day/shared/**/hosted*/skills/
+build-and-operate-foundry-agents-3-day/shared/**/hosted*/.vendored
+build-and-operate-foundry-agents-3-day/shared/**/hosted*/.vendored.json
+build-and-operate-foundry-agents-3-day/shared/**/hosted*/azure.yaml
+build-and-operate-foundry-agents-3-day/shared/**/hosted*/agent.yaml
+build-and-operate-foundry-agents-3-day/shared/**/hosted*/agent.manifest.yaml
+build-and-operate-foundry-agents-3-day/**/.env*
+!build-and-operate-foundry-agents-3-day/**/.env*.example

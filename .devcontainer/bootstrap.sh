@@ -5,7 +5,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m pip check
 azd extension install azure.ai.agents
-python build-and-operate-foundry-agents/tools/preflight.py
+python build-and-operate-foundry-agents-3-day/tools/preflight.py
 
 git config --global devcontainers-theme.hide-status 1
 compact_prompt_setting='export PROMPT_DIRTRIM=1'

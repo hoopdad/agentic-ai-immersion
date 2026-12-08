@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Three-day Build and Operate Foundry Agents curriculum: notebook-only core Labs 1-10 and optional Labs 11-14.">
+<meta name="source-revision" content="d575a5c9876ca4bd9e61261e56a442d38eb16bed">
+<title>Build and Operate Foundry Agents</title>
+<style>
+:root{--navy:#17365d;--blue:#0078d4;--ink:#243747;--muted:#526577;--line:#d5e0e8;--panel:#f3f6f9;--pale:#eaf4fc}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#d9e1e8;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:10pt;line-height:1.36;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:Letter;margin:0}
+.page{position:relative;width:8.5in;height:11in;margin:0 auto .15in;background:white;break-after:page}
+.page:last-child{break-after:auto}
+.hero{height:1.99in;padding:.29in .53in;color:white;background:linear-gradient(115deg,#123457,#173e67 65%,#08657c)}
+.eyebrow{font-size:8pt;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#9de0ff}
+h1{font-size:28pt;line-height:1.09;letter-spacing:-.5px;margin:.12in 0 .13in}
+.hero p{margin:0;color:#e2effb;max-width:6.7in;font-size:11pt}
+.meta{display:grid;grid-template-columns:1fr 1.3fr 1fr;margin:0 .5in;background:var(--panel);min-height:.72in}
+.meta>div{padding:.13in .15in;border-right:1px solid var(--line)}
+.meta>div:last-child{border:0}
+.label{display:block;font-size:7.6pt;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:.035in}
+.meta strong{font-size:10pt;color:var(--navy)}
+.meta small{font-size:8.4pt}
+.body{padding:.2in .53in .4in}
+.section-title{margin:0 0 .09in;color:#0067b8;text-transform:uppercase;letter-spacing:1px;font-size:8.4pt;font-weight:800}
+p{margin:0 0 .12in}
+.objectives{display:grid;grid-template-columns:1fr 1fr;gap:.11in .18in;margin:.1in 0 .19in}
+.objective{display:grid;grid-template-columns:.29in 1fr;gap:.08in}
+.badge{display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background:var(--pale);color:var(--blue);font-size:10pt;font-weight:800;height:.28in;width:.28in}
+.objective strong{display:block;margin-bottom:.03in;font-size:10pt;color:var(--navy)}
+.objective span.text{font-size:9.3pt}
+.callout{padding:.15in .17in;margin:0 0 .19in;background:var(--pale);border-left:7px solid var(--blue)}
+.callout strong{display:block;color:var(--navy);font-size:11pt;margin-bottom:.035in}
+.callout p{font-size:9.4pt;margin:0}
+.agenda{border-collapse:collapse;width:100%;border-top:2px solid var(--navy);font-size:9.1pt}
+.agenda th{background:#e7edf2;text-align:left;padding:.07in;color:var(--navy);font-size:8pt}
+.agenda td{padding:.07in .08in;border-bottom:1px solid var(--line);vertical-align:top}
+.agenda td:first-child{width:.99in;font-weight:700;color:var(--navy)}
+.agenda td:nth-child(2){width:1.94in}
+.note{font-size:8.1pt;color:var(--muted);margin:.09in 0 0}
+.page-header{padding:.29in .53in .15in;border-top:8px solid var(--blue)}
+.page-header .eyebrow{color:#0067b8}
+.page-header h2{font-size:21pt;margin:.075in 0 .07in;line-height:1.14;color:var(--navy)}
+.page-header p{font-size:9.4pt;margin:0;color:var(--muted)}
+.page2 .body{padding-top:.06in}
+.columns{display:grid;grid-template-columns:1.03fr 1fr;gap:.24in}
+.card{padding:.09in .13in;margin-bottom:.075in;background:var(--panel);border-top:3px solid #8ebfdf}
+.card h3{font-size:10.3pt;margin:0 0 .055in;color:var(--navy)}
+.card p{font-size:9pt;line-height:1.31;margin:0}
+.card p+p{margin-top:.07in}
+.safety{padding:.12in;background:#fff8dd;border-left:5px solid #e8b52d;margin-top:.1in;font-size:9pt;line-height:1.31}
+.safety strong{display:block;color:#614c12;margin-bottom:.04in}
+.lab-row{display:grid;grid-template-columns:.41in 1fr;gap:.08in;padding:.065in 0;border-bottom:1px solid var(--line)}
+.lab-row .badge{background:var(--navy);color:white;height:.32in;width:.41in;font-size:8.5pt}
+.lab-row h3{font-size:10pt;color:var(--navy);margin:0 0 .03in}
+.lab-row p{font-size:8.9pt;line-height:1.31;margin:0}
+.stretch{background:var(--pale);padding:.095in;margin-top:.06in}
+.method{margin-top:.12in;padding:.12in;border:1px solid var(--line);font-size:8.9pt;line-height:1.31}
+.method h3{margin:0 0 .06in;font-size:10.3pt;color:var(--navy)}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:.17in;margin-top:.15in;break-inside:avoid}
+.scope>div{padding:.12in;background:var(--panel)}
+.scope h3{font-size:9.7pt;color:var(--navy);margin:0 0 .045in}
+.scope p{font-size:8.8pt;margin:0}
+.footer{position:absolute;left:.53in;right:.53in;bottom:.21in;display:flex;justify-content:space-between;gap:.1in;padding-top:.07in;border-top:1px solid var(--line);color:var(--muted);font-size:6.8pt}
+@media print{html,body{background:white}.page{margin:0}}
+</style>
+</head>
+<body>
+<section class="page">
+  <header class="hero">
+    <div class="eyebrow">Microsoft Foundry &bull; Hands-on engineering workshop</div>
+    <h1>Build and Operate<br>Foundry Agents</h1>
+    <p>Three-day full curriculum<br>From verified project setup to governed, observable hosted agents.</p>
+  </header>
+  <div class="meta">
+    <div><span class="label">Duration</span><strong>Three-day track</strong><br><small>Daily allocations to confirm</small></div>
+    <div><span class="label">Delivery</span><strong>Guided, notebook-only labs</strong><br><small>Python 3.14 dev container</small></div>
+    <div><span class="label">Technical depth</span><strong>Python engineering</strong><br><small>Setup through agent operations</small></div>
+  </div>
+  <main class="body">
+    <h2 class="section-title">Workshop description</h2>
+    <p>Build the Healthcare Marketplace Concierge through core Labs 1-10 on
+    Microsoft Foundry: approved project/models, typed tools, hosted deployment,
+    governed retrieval, session continuity, specialist orchestration and human
+    approval. Finish with tracing, evaluation and release/rollback rehearsal.
+    Optional Labs 11-14 extend the path.</p>
+    <h2 class="section-title">Objectives and expected outcomes</h2>
+    <div class="objectives">
+      <div class="objective"><span class="badge">1</span><div><strong>Establish a verified foundation</strong><span class="text">Create an attendee project, verify chat and embedding models, and persist scoped configuration.</span></div></div>
+      <div class="objective"><span class="badge">2</span><div><strong>Build grounded, versioned agents</strong><span class="text">Accept typed tools locally, invoke hosted Responses and connect Foundry IQ knowledge over MCP.</span></div></div>
+      <div class="objective"><span class="badge">3</span><div><strong>Coordinate and recover safely</strong><span class="text">Build fan-out/fan-in, bounded compliance review and explicit advisor approval with local recovery.</span></div></div>
+      <div class="objective"><span class="badge">4</span><div><strong>Gate releases with evidence</strong><span class="text">Correlate fresh traces, retain evaluation results and rehearse fail-closed promotion and rollback.</span></div></div>
+    </div>
+    <aside class="callout">
+      <strong>One learner run path: the walkthrough notebook.</strong>
+      <p>Python scripts are authoring inputs or deployable product code, not an
+      alternate lab path. Project/model provisioning and hosted deployment are
+      explicit, chargeable actions. Lab 10 rehearses promotion and rollback
+      without deploying; actual cloud releases and pipeline activation are optional.</p>
+    </aside>
+    <h2 class="section-title">Agenda &amp; timing readiness</h2>
+    <table class="agenda">
+      <thead><tr><th>Order / time</th><th>Module</th><th>Participant milestone</th></tr></thead>
+      <tbody>
+        <tr><td>Before labs</td><td>Administrator readiness</td><td>Approved account, capacity, project enablement, network, roles, Search and telemetry.</td></tr>
+        <tr><td>1 &middot; TBC</td><td>Labs 1-2 &middot; Project/models</td><td>Verified chat and 3072-dimensional embeddings; persisted configuration.</td></tr>
+        <tr><td>2 &middot; TBC</td><td>Labs 3-4 &middot; Hosted basics</td><td>Typed-tool local acceptance and an invoked immutable hosted version.</td></tr>
+        <tr><td>3 &middot; TBC</td><td>Labs 5-6 &middot; Knowledge/state</td><td>Cited retrieval, authenticated MCP and demonstrated restart continuity.</td></tr>
+        <tr><td>4 &middot; TBC</td><td>Labs 7-8 &middot; Handoff</td><td>Specialist orchestration, explicit advisor decisions and pending-state recovery.</td></tr>
+        <tr><td>5 &middot; TBC</td><td>Labs 9-10 &middot; Operations</td><td>Measured quality/safety, fail-closed gate and dry-run release plan.</td></tr>
+        <tr><td>Optional &middot; TBC</td><td>Labs 11-14 &middot; Extensions</td><td>Prompt-agent/MAF comparison, Invocations, Skills and optional Toolbox.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Hosted breakout pattern: teach 10, demo 10, exercise 35, checkpoint 5 minutes;
+    not 60 minutes per numbered notebook. Daily/module allocations and breaks are TBC
+    pending rehearsal; follow-up work may exceed a breakout.</p>
+  </main>
+  <footer class="footer"><span>Build and Operate Foundry Agents &bull; Three-day track</span><span>Page 1 of 2</span></footer>
+</section>
+<section class="page page2">
+  <header class="page-header">
+    <div class="eyebrow">Readiness &bull; Full learning path</div>
+    <h2>Accepted checkpoints, not repeated setup</h2>
+    <p>Core Labs 1-10 progress in order; optional branches restore their actual prerequisite evidence.</p>
+  </header>
+  <main class="body">
+    <div class="columns">
+      <div>
+        <h2 class="section-title">Participants &amp; readiness</h2>
+        <div class="card"><h3>Who should participate</h3><p>Healthcare marketplace software engineers comfortable with Python, VS Code, Git, notebooks, JSON and HTTP.</p></div>
+        <div class="card"><h3>Required workstation and tools</h3><p>Repository <strong>Python 3.14</strong> dev container; VS Code with Dev Containers/Jupyter; Docker Desktop (Linux containers). Root lock, Azure CLI, azd + <strong>azure.ai.agents</strong>; kernel <strong>/usr/local/bin/python</strong>.</p><p><strong>Alternative:</strong> GitHub Codespaces if policy/network permit. Notebook-only; no native venv or manual .env copy.</p></div>
+        <div class="card"><h3>Required Azure resources</h3><p>Approved tenant/subscription/resource group and existing <strong>AIServices Foundry account</strong> with project management. Administrator confirms the new project's hosted enablement and identity access; model tests do not.</p><p>Chat quota, <strong>text-embedding-3-large</strong> (3072 dimensions), Search with semantic ranking/Foundry IQ, connected Application Insights. <strong>Optional:</strong> Blob history, preview Toolbox, OIDC environments. Redis is not a learner prerequisite.</p></div>
+        <div class="card"><h3>Required access and delivery readiness</h3><p>Entra; project/model creation and inference rights. Deploy: <strong>Foundry Project Manager</strong>. Invoke: <strong>Foundry Agent Consumer or Foundry User</strong>. Knowledge: Search Service Contributor, Search Index Data Contributor and connection-write access.</p><p>Confirm managed-identity retrieval; <strong>Monitoring Metrics Publisher</strong> for local/hosted ingestion, Reader for inspection. Owner alone is insufficient. Rehearse effective RBAC and network access.</p></div>
+        <aside class="safety"><strong>Safety and governance boundaries</strong>Synthetic data; no plan ranking, recommendations, enrollment or medical advice. Ground/cite facts; minimize data. A licensed advisor owns judgment. Local files are not distributed recovery. Never commit credentials/evidence, bypass networking or delete shared resources.</aside>
+      </div>
+      <div>
+        <h2 class="section-title">Numbered labs, in teaching order</h2>
+        <div class="lab-row"><span class="badge">1-2</span><div><h3>Project, identity and models</h3><p>Create a project; deploy and verify chat/embedding models. Notebook inputs persist scoped configuration.</p></div></div>
+        <div class="lab-row"><span class="badge">3-4</span><div><h3>Tools, local testing, deploy and invoke</h3><p>Accept typed-tool/policy behavior, prepare a pinned package and invoke the selected hosted Responses version.</p></div></div>
+        <div class="lab-row"><span class="badge">5-6</span><div><h3>Knowledge, sessions and resiliency</h3><p>Cited Foundry IQ over MCP and restart history. Replica/version continuity requires shared Blob, not files.</p></div></div>
+        <div class="lab-row"><span class="badge">7-8</span><div><h3>Specialists, approval and recovery</h3><p>Parallel fan-out/fan-in, bounded revision, structured packets, explicit HTTP-turn decisions and local pending-state recovery.</p></div></div>
+        <div class="lab-row"><span class="badge">9-10</span><div><h3>Tracing, evaluation and release</h3><p>Measure Lab 6's concierge; match a fresh trace, retain scores, apply safety gates and rehearse release/rollback.</p></div></div>
+        <div class="lab-row stretch"><span class="badge">11-12</span><div><h3>Optional prompt agents + MAF</h3><p>Lab 11 follows Lab 6; Lab 12 uses its pinned prompt versions. Conditional MAF runs locally, then inside the existing concierge. No YAML workflow or new hosted service.</p></div></div>
+        <div class="lab-row stretch"><span class="badge">13-14</span><div><h3>Optional protocols, Skills + Toolbox</h3><p>Lab 13 branches from Lab 2; Lab 14 follows. Contrast stateless Invocations with Responses; load governed Skills and optional preview MCP Toolbox.</p></div></div>
+        <div class="method"><h3>Delivery methodology</h3>Teach &rarr; demonstrate &rarr; edit &rarr; verify &rarr; checkpoint. Fresh kernels restore scoped evidence without replaying provisioning/evaluation. Lab 9 needs Lab 6, not Lab 8. Source changes require fresh acceptance; local/offline PASS does not prove Azure ingestion or production readiness.</div>
+      </div>
+    </div>
+    <div class="scope">
+      <div><h3>Included</h3><p>Ten core/four optional notebooks, hosted scaffolds, synthetic fixtures, checkpoints, evaluation evidence and optional OIDC template.</p></div>
+      <div><h3>Out of scope</h3><p>Production authorization/certification, real data, distributed recovery and cost-per-success claims. Administrator-owned provisioning; optional release automation.</p></div>
+    </div>
+  </main>
+  <footer class="footer"><span>Updated 13 Oct 2026 &bull; Three-day &bull; Committed d575a5c &bull; README, SETUP and lab guides</span><span>Page 2 of 2</span></footer>
+</section>
+</body>
+</html>

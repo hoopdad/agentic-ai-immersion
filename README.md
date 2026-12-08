@@ -95,11 +95,23 @@ agentic-ai-immersion-day/
 │   ├── infra/                                  # Bicep + per-environment params
 │   └── tests/                                  # unit / integration / smoke
 │
-├── 🏥 build-and-operate-foundry-agents/              # Healthcare Marketplace Concierge: end-to-end workshop (individual health insurance marketplace)
-│   ├── common/                                 # marketplace_data, foundry_env, guardrails, session_store, message_store
-│   ├── data/                                   # synthetic participants, sponsors, plans, knowledge, golden questions
-│   ├── tools/py_to_ipynb.py                    # script -> notebook converter
-│   └── labs/                                   # lab1-hosted-agent-basics ... stretch6-invocations-toolbox-skills
+├── 🏥 build-and-operate-foundry-agents-half-day/     # Healthcare Marketplace Concierge — half-day track (4 × 60-min core labs + 2 stretch labs)
+│   ├── common/                                       # marketplace_data, foundry_env, guardrails, session_store, message_store
+│   ├── data/                                         # synthetic participants, sponsors, plans, knowledge, golden questions
+│   ├── tools/py_to_ipynb.py                          # script -> notebook converter
+│   └── labs/                                         # lab1-hosted-agent-basics ... stretch6-invocations-toolbox-skills
+│
+├── 🏥 build-and-operate-foundry-agents-1-day/        # Healthcare Marketplace Concierge — 1-day hosted route (Labs 1 -> 4 -> 7, ~6.5 hrs)
+│   ├── 1-day-labs/                                   # synced Labs 1, 4 and MAF multi-agent team capstone 7 + isolated products/artifacts
+│   ├── shared/                                       # project/model provisioning helper used by Lab 1
+│   └── tools/sync_one_day_labs.py                    # syncs generated 1-day route from build-and-operate-foundry-agents-3-day/
+│
+├── 🏥 build-and-operate-foundry-agents-3-day/        # Healthcare Marketplace Concierge — 3-day hosted-first curriculum (Labs 1–14)
+│   ├── common/                                       # marketplace_data, foundry_env, guardrails, session_store, message_store
+│   ├── data/                                         # synthetic participants, sponsors, plans, knowledge, golden questions
+│   ├── shared/                                       # reusable hosted products, provisioning and operating helpers
+│   ├── 3-day-labs/lab01/ ... 3-day-labs/lab14/       # canonical 14-lab notebook sequence (core 1–10 + extensions 11–14)
+│   └── tools/py_to_ipynb.py                          # script -> notebook converter
 │
 ├── 🧩 byouc/                                   # Bring Your Own Use Case
 │   ├── Agentic_UseCase_Spec.md                # Use case spec template (Markdown)
@@ -477,17 +489,23 @@ python -m pytest tests/unit tests/integration -q
 📖 [Architecture + pipeline guide](AgentOps/README.md)
 
 ### 🏥 Phase 6: Build and Operate Foundry Agents (individual health insurance marketplace)
-**Location:** `build-and-operate-foundry-agents/`
+**Locations:** `build-and-operate-foundry-agents-half-day/` • `build-and-operate-foundry-agents-1-day/` • `build-and-operate-foundry-agents-3-day/`
 
-A one-day, pro-code lab sequence for engineers building benefits-marketplace agents on **Microsoft Foundry Hosted Agents**:
-Agent Framework code that Foundry builds into a container, versions and scales. Four core labs chain
-artifacts (Lab 1 basics -> Lab 2 knowledge + sessions -> Lab 3 multi-agent handoff with human approval ->
-Lab 4 operate/evaluate/CI) around one use case, the Healthcare Marketplace Concierge, plus two stretch
-labs (prompt agents & workflow agents; Invocations protocol, Toolbox and Skills). Reuses this repo's dev
-container, `.env` names, pinned requirements and RBAC script; extends the `hosted-agents/` and `AgentOps/`
-patterns. Synthetic data only.
+Three delivery formats of the same **Healthcare Marketplace Concierge** use case on **Microsoft Foundry Hosted Agents**
+(Agent Framework code that Foundry builds into a container, versions, and scales — synthetic data only).
+All three tracks reuse this repo's Python 3.14 dev container (Bash), `.env` names, pinned requirements, and RBAC script,
+and extend the `hosted-agents/` and `AgentOps/` patterns. Pick one track per run — tracks share the repository-root
+`.env`, local port `8088`, and Azure quota, so do not run them concurrently in the same workspace.
 
-📖 [Lab sequence guide](build-and-operate-foundry-agents/README.md) • [Use case](build-and-operate-foundry-agents/USE-CASE.md) • [Setup](build-and-operate-foundry-agents/SETUP.md)
+| Track | Duration & Scope | Highlights | Links |
+|---|---|---|---|
+| **Half-day** (`build-and-operate-foundry-agents-half-day/`) | **4 × 60-min core labs + 2 stretch labs** | Original pro-code sequence chaining Lab 1 basics -> Lab 2 knowledge & sessions -> Lab 3 multi-agent handoff with human approval -> Lab 4 operate/evaluate/CI, plus Stretch 5 (prompt & workflow agents) and Stretch 6 (Invocations, Toolbox & Skills). | [Guide](build-and-operate-foundry-agents-half-day/README.md) • [Use case](build-and-operate-foundry-agents-half-day/USE-CASE.md) • [Setup](build-and-operate-foundry-agents-half-day/SETUP.md) |
+| **1-day** (`build-and-operate-foundry-agents-1-day/`) | **3 labs (~6.5 hrs): 1 -> 4 -> 7** | Hosted-only route synced from the 3-day curriculum (`tools/sync_one_day_labs.py`) with isolated products and artifacts. Lab 1 combines project setup and verified chat deployment (no Search or embedding model); Lab 4 folds in local tool/policy acceptance before deploy/invoke; Lab 7 is a condensed MAF multi-agent team capstone with explicit human approval and Foundry invocation. | [Guide](build-and-operate-foundry-agents-1-day/README.md) • [1-day route](build-and-operate-foundry-agents-1-day/1-day-labs/README.md) • [Start Lab 1](build-and-operate-foundry-agents-1-day/1-day-labs/lab01/lab01_walkthrough.ipynb) • [Setup](build-and-operate-foundry-agents-1-day/SETUP.md) |
+| **3-day** (`build-and-operate-foundry-agents-3-day/`) | **14 canonical labs (core 1–10 + extensions 11–14)** | Hosted-first notebook curriculum: core Labs 1–10 in order (project/models -> hosted basics -> knowledge/sessions -> specialist orchestration, advisor approval & local file-backed pending-state recovery -> tracing/evaluation/release), plus optional extensions: Lab 11 (prompt vs. hosted after Lab 4), Lab 12 (hosted-to-hosted delegation after **both Labs 8 and 9**), Lab 13 (Invocations after Lab 4), and Lab 14 (Responses Skills & optional preview Toolbox after Lab 13). | [Guide](build-and-operate-foundry-agents-3-day/README.md) • [3-day route](build-and-operate-foundry-agents-3-day/3-day-labs/README.md) • [Start Lab 1](build-and-operate-foundry-agents-3-day/3-day-labs/lab01/lab01_walkthrough.ipynb) • [Use case](build-and-operate-foundry-agents-3-day/USE-CASE.md) • [Setup](build-and-operate-foundry-agents-3-day/SETUP.md) |
+
+> **Note:** In the 1-day and 3-day tracks, the setup notebooks (1-day Lab 1 / 3-day Labs 1–2) persist project and model
+> settings into the repository-root `.env` — do not copy `.env` manually using the independent-track setup above.
+> Offline checks validate structure and packaging only; they do not establish Azure deployment, telemetry ingestion, or preview availability.
 
 ---
 

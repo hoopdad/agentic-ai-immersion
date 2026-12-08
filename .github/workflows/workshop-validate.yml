@@ -3,7 +3,9 @@ name: Build and Operate - offline validation
 on:
   pull_request:
     paths:
-      - "build-and-operate-foundry-agents/**"
+      - "build-and-operate-foundry-agents-half-day/**"
+      - "build-and-operate-foundry-agents-1-day/**"
+      - "build-and-operate-foundry-agents-3-day/**"
       - ".devcontainer/**"
       - "requirements*.txt"
       - "requirements.in"
@@ -11,7 +13,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "build-and-operate-foundry-agents/**"
+      - "build-and-operate-foundry-agents-half-day/**"
+      - "build-and-operate-foundry-agents-1-day/**"
+      - "build-and-operate-foundry-agents-3-day/**"
       - ".devcontainer/**"
       - "requirements*.txt"
       - "requirements.in"
@@ -34,4 +38,6 @@ jobs:
       - run: python -m pip check
       - run: docker compose -f .devcontainer/compose.yaml config --quiet
       - run: bash -n .devcontainer/bootstrap.sh
-      - run: python build-and-operate-foundry-agents/tools/validate_workshop.py
+      - run: python build-and-operate-foundry-agents-half-day/tools/validate_workshop.py
+      - run: python build-and-operate-foundry-agents-3-day/tools/validate_workshop.py
+      - run: python build-and-operate-foundry-agents-1-day/tools/validate_workshop.py

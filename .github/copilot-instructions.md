@@ -31,7 +31,9 @@ agent-framework/            # Microsoft Agent Framework notebooks
   skills/                   #   Agent Skills (file-based, code-defined, FSI scenarios)
   observability/             #   Tracing with Foundry & OpenTelemetry
 observability-and-evaluations/  # Telemetry, agent evaluation, red-team testing
-build-and-operate-foundry-agents/ # Cumulative Healthcare Marketplace lab track
+build-and-operate-foundry-agents-half-day/ # Healthcare Marketplace workshop — original 4 core + 2 stretch labs
+build-and-operate-foundry-agents-1-day/    # Healthcare Marketplace workshop — 1-day hosted route (Labs 1 -> 4 -> 7)
+build-and-operate-foundry-agents-3-day/    # Healthcare Marketplace workshop — 3-day hosted-first curriculum (Labs 1–14)
 byouc/                      # Bring Your Own Use Case templates
 ```
 
@@ -336,9 +338,52 @@ These principles are working if you see:
 
 ### Build and Operate workshop
 
-The learner path is the repository Python 3.14 dev container with Bash instructions.
-Keep lab logic in Python; retain PowerShell
-only for shared permission setup. Edit the adjacent cell scripts and regenerate notebooks.
-Use the root requirements lock; hosted subsets must match its pins. Never import local `.env`,
-`.azure`, caches, vendored package output or executed notebook output. Validate offline with
-`python build-and-operate-foundry-agents/tools/validate_workshop.py`.
+Three root workshop directories share the Healthcare Marketplace Concierge scenario:
+
+- `build-and-operate-foundry-agents-half-day/` — original 4 × 60-min core labs + 2 stretch labs (`labs/`).
+- `build-and-operate-foundry-agents-1-day/` — one-day hosted route (`1-day-labs/`, Labs 1 -> 4 -> 7), generated and synchronized from `build-and-operate-foundry-agents-3-day/` via `python build-and-operate-foundry-agents-1-day/tools/sync_one_day_labs.py` (validation includes its read-only `--check`).
+- `build-and-operate-foundry-agents-3-day/` — canonical hosted-first 14-lab notebook curriculum (`3-day-labs/`, core Labs 1–10 + optional extensions 11–14, reusable products in `shared/`).
+
+Before changing the 3-day or 1-day workshops, read
+`build-and-operate-foundry-agents-3-day/conventions.md` (and `migration-plan.md`
+for migration history and implementation status); use
+`build-and-operate-foundry-agents-3-day/3-day-labs/README.md` for the hosted-first
+curriculum and required prerequisites.
+
+- **One-day route (`build-and-operate-foundry-agents-1-day/`):** Labs 1, 4, and capstone 7;
+  Lab 4 includes genuine local acceptance before deployment. Short Lab 1 combines
+  identity/project setup with chat-only deployment/inference (`tools/one_day_setup_finish.py`
+  owns those cells; generated `one_day_parts.py` omits embedding scope without changing
+  canonical three-day checkpoints). Short Lab 7 requires Lab 4, not Lab 6: reuse the MAF
+  graph with synthetic local knowledge, a changed classifier, explicit human decisions, and
+  pinned Foundry invocation (short-only finish cells live in `tools/one_day_team_finish.py`).
+  Do not claim three-day recovery acceptance or silently auto-approve packets. After
+  canonical/shared changes in `build-and-operate-foundry-agents-3-day/`, run
+  `python build-and-operate-foundry-agents-1-day/tools/sync_one_day_labs.py`. Never hand-edit
+  generated short material or sync over learner edits without archiving them and explicitly
+  choosing `--overwrite`. Short exercises and evidence use `1-day-labs/products/` and
+  `1-day-labs/artifacts/`, not three-day products/checkpoints.
+- **Three-day route (`build-and-operate-foundry-agents-3-day/`):** The hosted-first
+  implementation is integrated; approved live learner rehearsal remains outstanding — do not
+  infer Azure acceptance from offline validation. Teach core Labs 1–10 in order, then chosen
+  extensions; dependency independence does not authorize parallel same-workspace runtime
+  (shared root `.env`, port 8088, sources, and quota). Lab 11 is a short terminal prompt
+  comparison requiring Lab 4, with no downstream consumers. Lab 12 requires both Labs 8 and 9,
+  calls the existing hosted triage service from an isolated `shared/hosted-delegation/`
+  concierge candidate, and publishes `3-day-labs/artifacts/hosted_delegation/part_a.json`;
+  never accept legacy `stretch6/part_b.json` as delegation evidence or package a prompt-backed
+  graph. Lab 13 requires Lab 4; Lab 14 requires Lab 13 and introduces a distinct Responses
+  Skills product, not a stateful conversion of the batch Invocations service. Document product
+  lineage and retained exercise behavior, preserve the exact core evaluation/release target,
+  distinguish local file-backed pending-state recovery from distributed continuity, never
+  manufacture an advisor decision, preserve existing topic checkpoint mappings outside the
+  Lab 12 contract, and label optional/preview skips and offline versus actual Azure evidence
+  explicitly.
+- **Shared rules (all three directories):** The learner path is the repository Python 3.14
+  dev container with Bash instructions. Keep lab logic in Python; retain PowerShell only for
+  shared permission setup. Edit the adjacent cell scripts and regenerate notebooks. Use the
+  root requirements lock; hosted subsets must match its pins. Never import local `.env`,
+  `.azure`, caches, vendored package output, or executed notebook output. Validate offline with:
+  - `python build-and-operate-foundry-agents-half-day/tools/validate_workshop.py`
+  - `python build-and-operate-foundry-agents-3-day/tools/validate_workshop.py`
+  - `python build-and-operate-foundry-agents-1-day/tools/validate_workshop.py`
